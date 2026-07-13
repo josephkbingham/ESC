@@ -2,7 +2,7 @@
 title: Log
 type: log
 created: 2026-06-28
-updated: 2026-06-29
+updated: 2026-07-12
 ---
 
 # Log
@@ -76,3 +76,7 @@ Created [[src-esc-power-components]] and updated [[STM32 Custom ESC]] with exact
 ## [2026-06-29] query | ESC PCBA size and stackup
 
 Defined the [[STM32 Custom ESC]] Rev A PCBA as a `70.0 mm x 55.0 mm` board with `2.0 mm` corner radii, four M3 NPTH mounting/tooling holes, `22 mm` top-side assembly height target, `1.6 mm` 6-layer high-Tg FR-4 stackup, `2 oz` outer copper, `1 oz` inner copper, ENIG finish, solid ground/reference planes, inner `VBAT/DC+` distribution, and compact outer-layer switch-node routing.
+
+## [2026-07-12] query | ESC Rev A circuit verification package
+
+Implemented the gated [[STM32 Custom ESC]] engineering package under `hardware/esc/`: numbered testable requirements, exact circuit definitions, a complete per-reference BOM, semiconductor pin tables including all 100 STM32G474VET6 pins, QSPICE batch testbenches and reports, a master verification matrix, and SKiDL `2.2.3` / KiCad `9.0.6` release checks. Created [[ESC Rev A Verification Status]]. A supplied official aggregate EPC2302 model and `D0606F_100V` footprint were identified and hashed; the nominal 60 A/3 nH/1 Ohm deck failed at about 145.5 V `VDS`. The release gate remains closed on that failure, model-equivalence/rail blockers, and incomplete critical corners; no authoritative KiCad schematic or current/flight rating was claimed.

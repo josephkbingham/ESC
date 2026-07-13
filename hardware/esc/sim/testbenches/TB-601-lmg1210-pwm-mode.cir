@@ -1,0 +1,29 @@
+* TB-601A - LMG1210 PWM mode, nominal 7.9 ns dead-time setting
+* Requirements: ESC-REQ-013, ESC-REQ-014, ESC-REQ-016, ESC-REQ-017
+.lib ../models/vendor/LMG1210_TRANS.lib
+V5 five 0 5
+Ven en 0 PULSE(0 3.3 1u 1n 1n 100u 200u)
+Vpwm pwm 0 PULSE(0 3.3 3u 1n 1n 10.408u 20.833u)
+Rdhl dhl 0 88.7k
+Rdlh dlh 0 88.7k
+Dboot bst hb DBOOT
+.model DBOOT D(Is=2u N=1.05 Rs=2 Cjo=8p Bv=100 Ibv=1u)
+Cboot hb ph 0.47u
+Cdd five 0 4.7u
+Cddhf five 0 0.1u
+Cgh ho ph 3.8n
+Cgl lo 0 3.8n
+Rph ph 0 1m
+XDRV hb ho pwm ph ph ph ph ph 0 five lo dhl dlh five 0 0 en nc0 nc1 nc2 bst LMG1210
+Bover overlap 0 V=if(V(ho)-V(ph)>1,if(V(lo)>1,1,0),0)
+.save V(pwm) V(ho) V(lo) V(hb) V(overlap)
+.tran 0 30u 0 200p
+.meas tran OVERLAP_MAX MAX V(overlap) FROM 3u TO 30u
+.meas tran HO_MAX MAX V(ho) FROM 3u TO 30u
+.meas tran HO_MIN MIN V(ho) FROM 3u TO 30u
+.meas tran LO_MAX MAX V(lo) FROM 3u TO 30u
+.meas tran LO_MIN MIN V(lo) FROM 3u TO 30u
+.meas tran BOOT_MIN MIN V(hb) FROM 3u TO 30u
+.meas tran DT_LH TRIG V(lo)=2.5 FALL=1 TARG V(ho)=2.5 RISE=1
+.meas tran DT_HL TRIG V(ho)=2.5 FALL=1 TARG V(lo)=2.5 RISE=2
+.end

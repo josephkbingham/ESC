@@ -1,0 +1,28 @@
+* TB-602B - LMG1210 independent-input alternative with MCU-generated 8 ns dead time
+* Requirements: ESC-REQ-013, ESC-REQ-014, ESC-REQ-017
+.lib ../models/vendor/LMG1210_TRANS.lib
+V5 five 0 5
+* Explicit one-cycle complementary inputs with 8 ns command dead time.
+Vhi hi 0 PWL(0 0 2.999u 0 3u 3.3 13.4u 3.3 13.401u 0 30u 0)
+Vli li 0 PWL(0 3.3 2.991u 3.3 2.992u 0 13.408u 0 13.409u 3.3 30u 3.3)
+Vdlh dlh 0 5
+Rdhl dhl 0 1
+Dboot bst hb DBOOT
+.model DBOOT D(Is=2u N=1.05 Rs=2 Cjo=8p Bv=100 Ibv=1u)
+Cboot hb ph 0.47u
+Cdd five 0 4.7u
+Cddhf five 0 0.1u
+Cgh ho ph 3.8n
+Cgl lo 0 3.8n
+Rph ph 0 1m
+XDRV hb ho li ph ph ph ph ph 0 five lo dhl dlh five 0 0 hi nc0 nc1 nc2 bst LMG1210
+Bover overlap 0 V=if(V(ho)-V(ph)>1,if(V(lo)>1,1,0),0)
+.save V(hi) V(li) V(ho) V(lo) V(hb) V(overlap)
+.tran 0 30u 0 200p
+.meas tran OVERLAP_MAX MAX V(overlap) FROM 3u TO 30u
+.meas tran HO_MAX MAX V(ho) FROM 3u TO 30u
+.meas tran LO_MAX MAX V(lo) FROM 3u TO 30u
+.meas tran BOOT_MIN MIN V(hb) FROM 3u TO 30u
+.meas tran DT_LH TRIG V(lo)=2.5 FALL=1 TARG V(ho)=2.5 RISE=1
+.meas tran DT_HL TRIG V(ho)=2.5 FALL=1 TARG V(lo)=2.5 RISE=2
+.end

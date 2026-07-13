@@ -1,0 +1,27 @@
+* TB-101 - LMR51610 vendor-model startup and steady-state sanity
+* Requirements: ESC-REQ-020, ESC-REQ-025
+.lib ../models/vendor/LMR51610_trans.lib
+.param VIN_DC=25.2 ILOAD=0.10 MODE=0
+Vbat vin 0 PULSE(0 {VIN_DC} 0 10u 10u 10m 20m)
+Rena vin en 100k
+Cen en 0 10n
+CIN1 vin 0 4.7u
+CIN2 vin 0 4.7u
+CINHF vin 0 0.1u
+XU1 cb en fb 0 sw vin LMR51450_TRANS PARAMS: MODE={MODE}
+CBOOT cb sw 0.1u
+L1 sw vout 22u
+COUT1 vout 0 10u
+COUT2 vout 0 10u
+COUTHF vout 0 0.1u
+RFBT vout fb_pre 52.3k
+RFBISO fb_pre fb 49.9
+RFBB fb 0 10k
+RLOAD vout 0 {5/ILOAD}
+.save V(vin) V(en) V(vout) V(sw) V(fb) I(L1)
+.tran 0 5m 0 100n
+.meas tran V5_MAX MAX V(vout) FROM 0 TO 5m
+.meas tran V5_FINAL AVG V(vout) FROM 4.5m TO 5m
+.meas tran V5_RIPPLE PP V(vout) FROM 4.5m TO 5m
+.meas tran IL_MAX MAX I(L1) FROM 0 TO 5m
+.end

@@ -1,0 +1,13 @@
+* TB-700 - official EPC GaN library EPC2302 DC model sanity
+* Official raw library version history extends through 1.105 (2026-06-10); EPC2302 entry introduced in 1.80 (2022-01-31).
+* Requirements: ESC-REQ-010, ESC-REQ-011, ESC-REQ-012
+.lib ../../../../raw/EPCGaNLibrary/EPCGaNLibrary.lib
+VDS drain 0 0.1
+VGS gate 0 0
+XQ gate drain 0 EPC2302
+.save V(gate) I(VDS)
+.dc VGS 0 5 0.05
+.meas dc ID_OFF FIND -I(VDS) WHEN V(gate)=0
+.meas dc ID_AT_5 FIND -I(VDS) WHEN V(gate)=5
+.meas dc VTH_1A FIND V(gate) WHEN -I(VDS)=1 RISE=1
+.end

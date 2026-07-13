@@ -1,0 +1,32 @@
+* TB-301 - TLV3201 vendor-model channels implementing one TLV3202 window
+* Requirements: ESC-REQ-034, ESC-REQ-035, ESC-REQ-036, ESC-REQ-037
+.lib ../models/vendor/tlv3201.lib
+.param SLOPE=1e6
+Vcc vcc 0 3.3
+Vhi hi_ref 0 2.55
+Vlo lo_ref 0 0.75
+* 0 A to +110 A in 110 us, then to -110 A over 220 us.
+Bisrc raw 0 V=1.65+limit(time*{SLOPE},0,1.1)-limit(max(time-110u,0)*{SLOPE},0,2.2)
+Rsig raw sig 100
+Csig sig 0 220p
+Rhiref hi_ref hi_neg 100
+Chiref hi_neg 0 220p
+Rloinput sig lo_neg 1m
+Rlo_ref lo_ref lo_pos 100
+Cloref lo_pos 0 220p
+Rhyhi oc_hi sig 33.2k
+Rhylo oc_lo lo_pos 33.2k
+XHI sig hi_neg vcc 0 oc_hi TLV3201
+XLO lo_pos lo_neg vcc 0 oc_lo TLV3201
+* Behavioral OR represents the LVC32 tree; 3 ns RC approximates gate delay/loading.
+Borstub or_raw 0 V=if(V(oc_hi)>1.65,3.3,if(V(oc_lo)>1.65,3.3,0))
+Ror or_raw oc_fault 30
+Cor oc_fault 0 100p
+.save V(raw) V(sig) V(oc_hi) V(oc_lo) V(oc_fault)
+.tran 0 350u 0 10n
+.meas tran VTRIP_HI FIND V(sig) WHEN V(oc_fault)=1.65 RISE=1
+.meas tran TTRIP_HI FIND time WHEN V(oc_fault)=1.65 RISE=1
+.meas tran VTRIP_LO FIND V(sig) WHEN V(oc_fault)=1.65 RISE=2
+.meas tran TTRIP_LO FIND time WHEN V(oc_fault)=1.65 RISE=2
+.meas tran OC_AT_60 FIND V(oc_fault) WHEN V(sig)=2.25 RISE=1
+.end

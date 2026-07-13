@@ -1,0 +1,106 @@
+references,quantity,value,tolerance,rating,manufacturer,mpn,package,kicad_footprint,lifecycle_source_notes,dnp,approved_substitutions,purpose
+J101,1,8 AWG battery landing pair,fabrication drawing,100 A bench pulse class,PCB fabricated feature,ESC_PAD_BATTERY_8AWG_REV_A,custom copper pads,ESC:Battery_Pigtail_8AWG,Project-local controlled footprint; no catalog connector,NO,None without mechanical review,VBAT/PGND pigtail lands and strain relief
+J201 J202 J203,3,motor phase solder pad,fabrication drawing,100 A bench pulse class,PCB fabricated feature,ESC_PAD_MOTOR_10AWG_REV_A,custom copper pad,ESC:Motor_Phase_Pad_10AWG,Project-local controlled footprint,NO,None without mechanical review,U/V/W motor lead lands
+J601,1,Tag-Connect 6-pin no-legs,n/a,3.3 V,Tag-Connect,TC2030-IDC-NL,6-pin cable footprint,Tag-Connect:TC2030-IDC-NL,"Active; cable is test equipment, footprint on PCB",NO,TC2030-IDC with legged footprint only after mechanical review,SWD/NRST/power debug
+J602,1,1x4 2.54 mm header,n/a,3.3 V,Samtec,TSW-104-07-G-S,THT 1x4,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,Active; may be omitted after bring-up,NO,Harwin M20-9990445,DShot/GND/UART debug
+H1 H2 H3 H4,4,M3 mounting hole,3.2 mm drill,NPTH,PCB fabricated feature,ESC_M3_NPTH_REV_A,NPTH,MountingHole:MountingHole_3.2mm_M3,Fabricated feature,NO,None,Mounting/tooling holes
+NT1,1,AGND-to-PGND net tie,fabrication drawing,single-point connection,PCB fabricated feature,ESC_NET_TIE_AGND_PGND_REV_A,two-pad copper short,NetTie:NetTie-2_SMD_Pad0.5mm,Project-local controlled connection,NO,None; location is part of the analog-return design,Join AGND to PGND beside MCU analog decoupling return
+W101,1,8 AWG red silicone wire,n/a,"200 C, 600 V",Alpha Wire,6718 RD005,stranded wire,ESC:Wire_8AWG_Pigtail,Active; cut length set by assembly drawing,NO,Alpha Wire 6718 RD001,VBAT pigtail
+W102,1,8 AWG black silicone wire,n/a,"200 C, 600 V",Alpha Wire,6718 BK005,stranded wire,ESC:Wire_8AWG_Pigtail,Active; cut length set by assembly drawing,NO,Alpha Wire 6718 BK001,PGND pigtail
+D101,1,SM8S30A,unidirectional,"30 V standoff, 6600 W pulse",Littelfuse,SM8S30A,DO-218AB,ESC:DO-218AB_SM8S,Active; source from authorized distributor,NO,Vishay SM8S30AHE3_A/I after surge review,VBAT transient clamp
+C101 C102,2,470 uF,+/-20%,"50 V, low ESR",Panasonic,EEU-FR1H471,radial 10x20 mm,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,Active; FR series,NO,Rubycon 50ZLH470MEFC10X20 after ripple/height review,DC-link bulk
+R101,1,10 kOhm,+/-5%,"0.5 W, 200 V",Panasonic,ERJ-1TYJ103U,2512,Resistor_SMD:R_2512_6332Metric,Active,NO,Vishay CRCW251210K0JNEG,DC-link discharge
+C201 C202 C203 C204 C205 C206 C511 C512,8,4.7 uF,+/-10%,100 V X7S,TDK,C3225X7S2A475K200AB,1210,Capacitor_SMD:C_1210_3225Metric,Active; account for DC-bias derating,NO,Murata GRM32EC72A475KE05 after bias/ripple review,Local DC link and buck input
+C207 C208 C209 C513,4,0.1 uF,+/-10%,100 V X7R,TDK,C3216X7R2A104K160AA,1206,Capacitor_SMD:C_1206_3216Metric,Active,NO,Murata GRM31C7U2A104JA01,High-frequency bus/buck input decoupling
+Q201 Q202 Q203 Q204 Q205 Q206,6,100 V eGaN FET,1.8 mOhm max,"100 V continuous, 6/-4 V VGS abs max",EPC,EPC2302,"3x5 mm PQFN, 7 terminals",ESC:EPC_D0606F_100V_EPC2302,Active; EPC Q4 2024 cross-reference maps EPC2302 to D0606F; copy of hashed vendor footprint required after gate,NO,None; any FET change forces new switching/layout validation,Three inverter half bridges
+U201 U202 U203,3,200 V GaN half-bridge driver,n/a,4.75-5.25 V bypass supply,Texas Instruments,LMG1210RVRT,RVR WQFN-19 + two thermal pads,ESC:TI_RVR_WQFN19_LMG1210,Active; small-reel orderable,NO,LMG1210RVRR only packaging substitution,U/V/W gate drivers
+D201 D202 D203,3,BAT46WJ,n/a,100 V Schottky,Nexperia,"BAT46WJ,115",SOD323F,Diode_SMD:D_SOD-323F,Active,NO,Diodes Inc. SD101CWS-7-F after capacitance review,Bootstrap diodes
+C210 C211 C212,3,0.47 uF,+/-10%,16 V X7R,TDK,C1608X7R1C474K080AC,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188C71C474KA88,Bootstrap capacitors
+R201 R202 R203,3,2.2 Ohm,+/-1%,0.1 W,Yageo,RC0603FR-072R2L,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW06032R20FKEA,Bootstrap surge limiting
+R204 R205 R206 R207 R208 R209,6,88.7 kOhm,+/-0.1%,"0.1 W, 25 ppm/C",Yageo,RT0603BRD0788K7L,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Susumu RG1608P-8872-B-T5,LMG1210 DHL/DLH nominal 7.9 ns
+R210 R211 R212 R213 R214 R215,6,1.0 Ohm,+/-1%,0.1 W pulse,Yageo,RC0402FR-071RL,0402,Resistor_SMD:R_0402_1005Metric,Active,NO,Vishay CRCW04021R00FKED,GaN gate resistors
+R216 R217 R218 R219 R220 R221,6,10 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-0710KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW060310K0FKEA,Gate-source pulldowns
+R222 R223 R224,3,10 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-0710KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW060310K0FKEA,Driver-enable pulldowns
+R225 R226 R227,3,33 Ohm,+/-1%,0.1 W,Yageo,RC0603FR-0733RL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW060333R0FKEA,PWM input damping
+R228 R229 R230,3,100 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-07100KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW0603100KFKEA,PWM local pulldowns
+C213 C214 C215,3,4.7 uF,+/-10%,16 V X7R,TDK,C2012X7R1C475K125AC,0805,Capacitor_SMD:C_0805_2012Metric,Active,NO,Murata GRM21BC71C475KE11,Driver VDD bulk bypass
+C216 C217 C218,3,0.1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C104K080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188R71C104KA01,Driver VDD HF bypass
+R231 R232 R233 R234 R235 R236,6,10 Ohm,+/-1%,0.25 W,Yageo,RC1206FR-0710RL,1206,Resistor_SMD:R_1206_3216Metric,Active,YES,Vishay CRCW120610R0FKEA,DNP snubber series resistor
+C219 C220 C221 C222 C223 C224,6,330 pF,+/-5%,100 V C0G,TDK,C1608C0G2A331J080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,YES,Murata GRM1885C2A331JA01,DNP snubber capacitor
+R301 R302 R303,3,0.5 mOhm,+/-1%,"9 W at 70 C, derate by terminal temp",Vishay Dale,WSLP3921L5000FEA,3921 metal strip,ESC:WSLP3921_Kelvin_4Pad,Active; AEC-Q200 family,NO,WSLP4026L5000FEA after footprint/thermal review,U/V/W phase shunts
+U301 U302 U303,3,20 V/V current-sense amplifier,A2 grade,-5 to 110 V common mode,Texas Instruments,INA241A2IDGKR,VSSOP-8 DGK,Package_MSOP:VSSOP-8_3.0x3.0mm_P0.65mm,Active,NO,INA241A2IDGKT only packaging substitution,Phase current amplifiers
+R304 R305 R306 R307 R308 R309,6,10 Ohm,+/-0.1%,"0.1 W, 25 ppm/C",Yageo,RT0603BRD0710RL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Susumu RG1608P-100-B-T5,INA Kelvin input isolation
+C301 C302 C303,3,1 nF,+/-5%,50 V C0G,TDK,C1608C0G1H102J080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM1885C1H102JA01,INA differential input filter
+R310 R311 R312,3,33 Ohm,+/-1%,0.1 W,Yageo,RC0603FR-0733RL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW060333R0FKEA,ADC isolation
+C304 C305 C306,3,1 nF,+/-5%,50 V C0G,TDK,C1608C0G1H102J080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM1885C1H102JA01,ADC settling filter
+C307 C308 C309,3,1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C105K080AC,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188C71C105KA12,INA local supply bulk
+C310 C311 C312,3,0.1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C104K080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188R71C104KA01,INA local supply HF bypass
+U401 U402 U403,3,dual 40 ns comparator,A grade,"1.8-5.5 V, push-pull",Texas Instruments,TLV3202AIDGKR,VSSOP-8 DGK,Package_MSOP:VSSOP-8_3.0x3.0mm_P0.65mm,Active in TI ordering data checked 2026-07-12,NO,TLV3202AIDGKT only packaging substitution,Per-phase current window comparator
+U404 U405,2,quad 2-input OR,LVC,1.65-3.6 V,Texas Instruments,SN74LVC32APWR,TSSOP-14 PW,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,Active,NO,SN74LVC32APW only tray packaging,Six-input overcurrent OR tree
+R401 R402,2,10.0 kOhm,+/-0.1%,"0.1 W, 25 ppm/C",Yageo,RT0603BRD0710KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Susumu RG1608P-103-B-T5,OC threshold dividers
+R403 R404,2,34.0 kOhm,+/-0.1%,"0.1 W, 25 ppm/C",Yageo,RT0603BRD0734KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Susumu RG1608P-343-B-T5,OC threshold dividers
+C401 C402,2,10 nF,+/-5%,50 V C0G,TDK,C1608C0G1H103J080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM1885C1H103JA01,Threshold filtering
+R405 R406 R407 R408 R409 R410 R411 R412 R413 R414 R415 R416,12,100 Ohm,+/-1%,0.1 W,Yageo,RC0603FR-07100RL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW0603100RFKEA,Comparator signal/reference input filters
+C403 C404 C405 C406 C407 C408 C409 C410 C411 C412 C413 C414,12,220 pF,+/-5%,50 V C0G,TDK,C1608C0G1H221J080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM1885C1H221JA01,Comparator input filters
+R417 R418 R419 R420 R421 R422,6,33.2 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-0733K2L,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW060333K2FKEA,Comparator positive hysteresis
+C415 C416 C417 C418 C419,5,0.1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C104K080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188R71C104KA01,Comparator/logic decoupling
+R423,1,10 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-0710KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW060310K0FKEA,OC_FAULT pulldown
+R424,1,100 Ohm,+/-1%,0.1 W,Yageo,RC0603FR-07100RL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW0603100RFKEA,HRTIM fault input isolation
+R425,1,1 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-071KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW06031K00FKEA,FAULT_INJECT isolation
+R426,1,100 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-07100KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW0603100KFKEA,FAULT_INJECT pulldown
+U501,1,1 A 65 V synchronous buck,1.1 MHz forced PWM,4-65 V input,Texas Instruments,LMR51610YFDBVR,SOT-23-6 DBV,Package_TO_SOT_SMD:SOT-23-6,Active; QSPICE model is PSpice-encrypted,NO,LMR51610YFDBVT packaging only,VBAT to 5V_DRV
+L501,1,22 uH,+/-20%,1.7 A Isat class,Bourns,SRN6045-220M,6x6 mm shielded,Inductor_SMD:L_Bourns_SRN6045,Active,NO,Coilcraft XAL6060-223ME after ripple/loss review,Buck inductor
+C501,1,0.1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C104K080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188R71C104KA01,Buck CB-SW capacitor
+C502 C503,2,10 uF,+/-10%,16 V X7R,TDK,C3216X7R1C106K160AC,1206,Capacitor_SMD:C_1206_3216Metric,Active; bias derating included in design,NO,Murata GRM31CR71C106KA12,5V_DRV output
+C518,1,0.1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C104K080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188R71C104KA01,5V_DRV buck-output high-frequency bypass
+R501,1,52.3 kOhm,+/-0.1%,"0.1 W, 25 ppm/C",Susumu,RG1608P-5232-B-T5,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Yageo RT0603BRD0752K3L,Buck upper feedback
+R502,1,10.0 kOhm,+/-0.1%,"0.1 W, 25 ppm/C",Yageo,RT0603BRD0710KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Susumu RG1608P-103-B-T5,Buck lower feedback
+R503,1,100 kOhm,+/-1%,"0.25 W, 200 V",Yageo,RC1206FR-07100KL,1206,Resistor_SMD:R_1206_3216Metric,Active,NO,Vishay CRCW1206100KFKEA,Buck enable-delay resistor
+C504,1,10 nF,+/-5%,50 V C0G,TDK,C1608C0G1H103J080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM1885C1H103JA01,Buck enable-delay capacitor
+U502,1,3.3 V 300 mA low-noise LDO,fixed 3.3 V,6 V max input,Texas Instruments,TPS7A2033PDBVR,SOT-23-5 DBV,Package_TO_SOT_SMD:SOT-23-5,Active,NO,TPS7A2033PDBVT packaging only,5V_DRV to 3V3_LOGIC
+C505 C506,2,10 uF,+/-10%,16 V X7R,TDK,C3216X7R1C106K160AC,1206,Capacitor_SMD:C_1206_3216Metric,Active,NO,Murata GRM31CR71C106KA12,LDO input/output
+C507 C508,2,0.1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C104K080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188R71C104KA01,LDO HF bypass
+FB501,1,120 Ohm at 100 MHz,+/-25%,3 A,Murata,BLM18KG121TN1D,0603 ferrite,Inductor_SMD:L_0603_1608Metric,Active,NO,TDK MPZ1608S121ATA00,3V3_ANALOG isolation
+C509,1,10 uF,+/-10%,16 V X7R,TDK,C3216X7R1C106K160AC,1206,Capacitor_SMD:C_1206_3216Metric,Active,NO,Murata GRM31CR71C106KA12,Analog-island bulk filtering
+C510,1,1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C105K080AC,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188C71C105KA12,Analog-island local filtering
+C514,1,0.1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C104K080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188R71C104KA01,Analog-island high-frequency filtering
+U503,1,20 MHz RRIO op amp,unity gain stable,1.8-5.5 V,Texas Instruments,OPA320AIDBVR,SOT-23-5 DBV,Package_TO_SOT_SMD:SOT-23-5,Active,NO,OPA320AIDBVT packaging only,1.65 V reference buffer
+R504 R505,2,10.0 kOhm,+/-0.1%,"0.1 W, 25 ppm/C",Yageo,RT0603BRD0710KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Susumu RG1608P-103-B-T5,Ratiometric midpoint
+R506,1,10 Ohm,+/-0.1%,0.1 W,Yageo,RT0603BRD0710RL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Susumu RG1608P-100-B-T5,Reference output isolation
+C515,1,1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C105K080AC,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188C71C105KA12,Reference output filtering
+C516 C517,2,0.1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C104K080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188R71C104KA01,Reference/op-amp high-frequency bypass
+U601,1,STM32G4 MCU,170 MHz,"3.3 V, -40 to 85 C T6",STMicroelectronics,STM32G474VET6,LQFP-100,Package_QFP:LQFP-100_14x14mm_P0.5mm,Active,NO,STM32G474VET6TR packaging only,"FOC, PWM, ADC, DShot, fault control"
+Y601,1,8 MHz crystal,+/-10 ppm,8 pF load,NDK,NX3225GD-8MHZ-STD-CRA-3,3225 4-pad,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,Active,NO,Abracon ABM8-8.000MHZ-B2-T after load calculation,MCU HSE
+C601 C602,2,12 pF,+/-2%,50 V C0G,TDK,C1608C0G1H120G080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active; tune from measured board capacitance if needed,NO,Murata GRM1885C1H120GA01,Crystal load
+R601,1,1 MOhm,+/-1%,0.1 W,Yageo,RC0603FR-071ML,0603,Resistor_SMD:R_0603_1608Metric,Active,YES,Vishay CRCW06031M00FKEA,DNP crystal feedback
+R602,1,10 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-0710KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW060310K0FKEA,NRST pullup
+R603,1,100 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-07100KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW0603100KFKEA,BOOT0 pulldown
+C603,1,0.1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C104K080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188R71C104KA01,NRST filter
+C604 C605 C606 C607 C608 C609 C610 C611,8,0.1 uF,+/-10%,16 V X7R,TDK,C1005X7R1C104K050BB,0402,Capacitor_SMD:C_0402_1005Metric,Active,NO,Murata GRM155R71C104KA88,MCU VDD/VDDA/VREF/VBAT decoupling
+C614,1,4.7 uF,+/-10%,16 V X7R,TDK,C2012X7R1C475K125AC,0805,Capacitor_SMD:C_0805_2012Metric,Active,NO,Murata GRM21BC71C475KE11,MCU logic bulk
+C615 C616,2,1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C105K080AC,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188C71C105KA12,MCU analog/reference bulk
+U602,1,single Schmitt buffer,LVC,5.5 V tolerant input,Texas Instruments,SN74LVC1G17DBVR,SOT-23-5 DBV,Package_TO_SOT_SMD:SOT-23-5,Active,NO,SN74LVC1G17DCKR after footprint change,DShot input conditioning
+D601,1,3.3 V low-capacitance ESD,n/a,IEC 61000-4-2 protection class,Nexperia,PESD3V3U1UL,DFN1006-2 SOD882,Diode_SMD:D_SOD-882,Active,NO,PESD3V3S1UL after capacitance/footprint review,DShot ESD clamp
+R604,1,100 Ohm,+/-1%,0.1 W,Yageo,RC0603FR-07100RL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW0603100RFKEA,DShot series isolation
+R605,1,100 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-07100KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW0603100KFKEA,DShot input pulldown
+C617,1,0.1 uF,+/-10%,16 V X7R,TDK,C1608X7R1C104K080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM188R71C104KA01,DShot buffer bypass
+R606,1,1 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-071KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW06031K00FKEA,Status LED current limit
+D602,1,red status LED,20 mcd class,"2.0 V nominal, 20 mA max",Lite-On,LTST-C190KRKT,0603,LED_SMD:LED_0603_1608Metric,Active,NO,Kingbright APT1608LSECK/J3-PRV after optical review,MCU active-low status indication
+R607 R608,2,100 kOhm,+/-0.1%,"0.1 W, 25 ppm/C",Yageo,RT0603BRD07100KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Susumu RG1608P-104-B-T5,5V_DRV monitor divider
+R609 R610 R611,3,1 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-071KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW06031K00FKEA,Rail/reference ADC isolation
+C618 C619 C620,3,1 nF,+/-5%,50 V C0G,TDK,C1608C0G1H102J080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM1885C1H102JA01,Rail/reference ADC filters
+R701 R702 R703,3,130 kOhm,+/-0.1%,"0.25 W, 200 V",Yageo,RT1206BRD07130KL,1206,Resistor_SMD:R_1206_3216Metric,Active,NO,Susumu RG3216P-134-B-T5,VBUS divider high leg
+R704,1,33.2 kOhm,+/-0.1%,0.1 W,Yageo,RT0603BRD0733K2L,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Susumu RG1608P-3322-B-T5,VBUS divider low leg
+R705,1,10 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-0710KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW060310K0FKEA,VBUS ADC isolation
+C701,1,1 nF,+/-5%,100 V C0G,TDK,C1608C0G2A102J080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM1885C2A102JA01,VBUS divider filter
+D701,1,dual Schottky clamp,n/a,"30 V, 200 mA",Nexperia,"BAT54S,215",SOT-23,Package_TO_SOT_SMD:SOT-23,Active,NO,Diodes Inc. BAT54S-7-F,VBUS ADC rail clamp
+TH701 TH702 TH703,3,10 kOhm NTC,"+/-1%, B3380 +/-0.5%",-55 to 150 C,Murata,NCU18XH103FBSRB,0603,Thermistor:Thermistor_0603_1608Metric,Active new NCU family,NO,NCP18XH103F03RB only for prototypes below 125 C and with NRND acceptance,U/V/W power-stage temperature
+R706 R707 R708,3,10.0 kOhm,+/-0.1%,0.1 W,Yageo,RT0603BRD0710KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Susumu RG1608P-103-B-T5,NTC pullups
+R709 R710 R711,3,1 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-071KL,0603,Resistor_SMD:R_0603_1608Metric,Active,NO,Vishay CRCW06031K00FKEA,NTC ADC isolation
+C702 C703 C704,3,1 nF,+/-5%,50 V C0G,TDK,C1608C0G1H102J080AA,0603,Capacitor_SMD:C_0603_1608Metric,Active,NO,Murata GRM1885C1H102JA01,NTC ADC filters
+R720 R721 R722 R723 R724 R725 R726 R727 R728,9,130 kOhm,+/-0.1%,"0.25 W, 200 V",Yageo,RT1206BRD07130KL,1206,Resistor_SMD:R_1206_3216Metric,Optional observer feature; three series resistors per phase,YES,Susumu RG3216P-134-B-T5,DNP U/V/W phase-voltage divider high legs
+R729 R730 R731,3,33.2 kOhm,+/-0.1%,0.1 W,Yageo,RT0603BRD0733K2L,0603,Resistor_SMD:R_0603_1608Metric,Optional observer feature,YES,Susumu RG1608P-3322-B-T5,DNP U/V/W phase-voltage divider low legs
+R732 R733 R734,3,10 kOhm,+/-1%,0.1 W,Yageo,RC0603FR-0710KL,0603,Resistor_SMD:R_0603_1608Metric,Optional observer feature,YES,Vishay CRCW060310K0FKEA,DNP U/V/W phase-voltage ADC isolation
+D720 D721 D722,3,dual Schottky clamp,n/a,"30 V, 200 mA",Nexperia,"BAT54S,215",SOT-23,Package_TO_SOT_SMD:SOT-23,Optional observer feature,YES,Diodes Inc. BAT54S-7-F,DNP U/V/W phase-voltage ADC clamps
+C720 C721 C722,3,1 nF,+/-5%,100 V C0G,TDK,C1608C0G2A102J080AA,0603,Capacitor_SMD:C_0603_1608Metric,Optional observer feature,YES,Murata GRM1885C2A102JA01,DNP U/V/W phase-voltage filters
+TP101 TP102 TP201 TP202 TP203 TP204 TP205 TP206 TP211 TP212 TP213 TP214 TP215 TP216 TP221 TP222 TP223 TP224 TP225 TP226 TP301 TP302 TP303 TP401 TP501 TP502 TP503 TP504 TP505 TP601 TP602 TP603 TP604,33,1.0 mm SMT probe pad,fabrication drawing,measurement only; no current injection,PCB fabricated feature,ESC_PROBE_PAD_1MM_REV_A,bare copper test pad,TestPoint:TestPoint_Pad_D1.0mm,Project-local probe-access convention,NO,None without probe/clearance review,Differential/spring-probe access; never attach grounded probes to switching nodes

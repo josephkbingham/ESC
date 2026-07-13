@@ -1,0 +1,25 @@
+* TB-712 - EPC2302 mitigation candidate: 10 Ohm gate and 10 Ohm/330 pF phase snubber at 60 A / 3 nH
+* Requirements: ESC-REQ-011, ESC-REQ-012, ESC-REQ-061
+.lib ../../../../raw/EPCGaNLibrary/EPCGaNLibrary.lib
+.param VBUS=25.2 LLOAD=10u LLOOP=3n RG=10 RSN=10 CSN=330p
+Vbus source 0 {VBUS}
+Lloop source vbat {LLOOP}
+Lload vbat phase {LLOAD} IC=60
+XQH gh vbat phase EPC2302
+XQL gl phase 0 EPC2302
+Vghcmd ghsrc phase PWL(0 0 4u 0 4.001u 5 8u 5 8.001u 0)
+Vglcmd glsrc 0 PWL(0 0 1u 0 1.001u 5 3u 5 3.001u 0 3.009u 0 3.010u 5 3.5u 5 3.501u 0)
+Rgh ghsrc gh {RG}
+Rgl glsrc gl {RG}
+RgsH gh phase 10k
+RgsL gl 0 10k
+Rsn phase sn {RSN}
+Csn sn 0 {CSN}
+.save V(vbat) V(phase) V(gh) V(gl) I(Lload)
+.tran 0 10u 0 50p UIC
+.meas tran VDS_LS_MAX MAX V(phase) FROM 0 TO 10u
+.meas tran VGS_H_MAX MAX V(gh)-V(phase) FROM 0 TO 10u
+.meas tran VGS_H_MIN MIN V(gh)-V(phase) FROM 0 TO 10u
+.meas tran VGS_L_MAX MAX V(gl) FROM 0 TO 10u
+.meas tran VGS_L_MIN MIN V(gl) FROM 0 TO 10u
+.end

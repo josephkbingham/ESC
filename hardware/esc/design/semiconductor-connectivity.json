@@ -1,0 +1,557 @@
+{
+  "circuit_revision": "ESC-REV-A-2026-07-12",
+  "release_state": "NOT_RELEASED",
+  "note": "Semiconductor connectivity audit export. Passive connectivity remains in circuit-definition.md until the simulation gate opens and SKiDL generation is authorized.",
+  "instances": [
+    {
+      "reference": "U201",
+      "mpn": "LMG1210RVRT",
+      "pins": {
+        "1": "NC",
+        "2": "5V_DRV",
+        "3": "PGND",
+        "4": "5V_DRV",
+        "5": "DT_DHL_U",
+        "6": "DT_DLH_U",
+        "7": "PGND",
+        "8": "GATE_LO_U",
+        "9": "PH_U",
+        "10": "GATE_HO_U",
+        "11": "NC",
+        "12": "HB_U",
+        "13": "PH_U",
+        "14": "PH_U",
+        "15": "NC",
+        "16": "PH_U",
+        "17": "BST_U",
+        "18": "DRV_EN_U",
+        "19": "PWM_U_FILT",
+        "20": "PGND",
+        "21": "PH_U"
+      },
+      "notes": "NC pins open; NC1 tied to HS; VSS/HS thermal pads must use separate copper islands; VIN tied to VDD in 5 V bypass mode."
+    },
+    {
+      "reference": "Q201",
+      "mpn": "EPC2302",
+      "pins": {
+        "1": "GATE_HO_U",
+        "2": "PH_U",
+        "3": "VBAT",
+        "4": "PH_U",
+        "5": "VBAT",
+        "6": "PH_U",
+        "7": "VBAT"
+      },
+      "notes": "Pads 2/4/6 are source; 3/5/7 drain. Exposed top is internally source potential but is not a PCB electrical terminal."
+    },
+    {
+      "reference": "Q202",
+      "mpn": "EPC2302",
+      "pins": {
+        "1": "GATE_LO_U",
+        "2": "SHUNT_U_P",
+        "3": "PH_U",
+        "4": "SHUNT_U_P",
+        "5": "PH_U",
+        "6": "SHUNT_U_P",
+        "7": "PH_U"
+      },
+      "notes": "Pads 2/4/6 are source; 3/5/7 drain. Exposed top is internally source potential but is not a PCB electrical terminal."
+    },
+    {
+      "reference": "U301",
+      "mpn": "INA241A2IDGKR",
+      "pins": {
+        "1": "INA_U_INN",
+        "2": "AGND",
+        "3": "IREF_1V65",
+        "4": "AGND",
+        "5": "ISENSE_U_RAW",
+        "6": "3V3_ANALOG",
+        "7": "IREF_1V65",
+        "8": "INA_U_INP"
+      },
+      "notes": "Pin 4 NC is tied to AGND per TI recommendation; REF1/REF2 share the buffered midpoint."
+    },
+    {
+      "reference": "U401",
+      "mpn": "TLV3202AIDGKR",
+      "pins": {
+        "1": "OC_HI_U",
+        "2": "OC_HI_REF_LOCAL_U",
+        "3": "ISENSE_HI_LOCAL_U",
+        "4": "AGND",
+        "5": "OC_LO_REF_LOCAL_U",
+        "6": "ISENSE_LO_LOCAL_U",
+        "7": "OC_LO_U",
+        "8": "3V3_ANALOG"
+      },
+      "notes": "Push-pull outputs go only to OR-gate inputs; never wire-OR."
+    },
+    {
+      "reference": "U202",
+      "mpn": "LMG1210RVRT",
+      "pins": {
+        "1": "NC",
+        "2": "5V_DRV",
+        "3": "PGND",
+        "4": "5V_DRV",
+        "5": "DT_DHL_V",
+        "6": "DT_DLH_V",
+        "7": "PGND",
+        "8": "GATE_LO_V",
+        "9": "PH_V",
+        "10": "GATE_HO_V",
+        "11": "NC",
+        "12": "HB_V",
+        "13": "PH_V",
+        "14": "PH_V",
+        "15": "NC",
+        "16": "PH_V",
+        "17": "BST_V",
+        "18": "DRV_EN_V",
+        "19": "PWM_V_FILT",
+        "20": "PGND",
+        "21": "PH_V"
+      },
+      "notes": "NC pins open; NC1 tied to HS; VSS/HS thermal pads must use separate copper islands; VIN tied to VDD in 5 V bypass mode."
+    },
+    {
+      "reference": "Q203",
+      "mpn": "EPC2302",
+      "pins": {
+        "1": "GATE_HO_V",
+        "2": "PH_V",
+        "3": "VBAT",
+        "4": "PH_V",
+        "5": "VBAT",
+        "6": "PH_V",
+        "7": "VBAT"
+      },
+      "notes": "Pads 2/4/6 are source; 3/5/7 drain. Exposed top is internally source potential but is not a PCB electrical terminal."
+    },
+    {
+      "reference": "Q204",
+      "mpn": "EPC2302",
+      "pins": {
+        "1": "GATE_LO_V",
+        "2": "SHUNT_V_P",
+        "3": "PH_V",
+        "4": "SHUNT_V_P",
+        "5": "PH_V",
+        "6": "SHUNT_V_P",
+        "7": "PH_V"
+      },
+      "notes": "Pads 2/4/6 are source; 3/5/7 drain. Exposed top is internally source potential but is not a PCB electrical terminal."
+    },
+    {
+      "reference": "U302",
+      "mpn": "INA241A2IDGKR",
+      "pins": {
+        "1": "INA_V_INN",
+        "2": "AGND",
+        "3": "IREF_1V65",
+        "4": "AGND",
+        "5": "ISENSE_V_RAW",
+        "6": "3V3_ANALOG",
+        "7": "IREF_1V65",
+        "8": "INA_V_INP"
+      },
+      "notes": "Pin 4 NC is tied to AGND per TI recommendation; REF1/REF2 share the buffered midpoint."
+    },
+    {
+      "reference": "U402",
+      "mpn": "TLV3202AIDGKR",
+      "pins": {
+        "1": "OC_HI_V",
+        "2": "OC_HI_REF_LOCAL_V",
+        "3": "ISENSE_HI_LOCAL_V",
+        "4": "AGND",
+        "5": "OC_LO_REF_LOCAL_V",
+        "6": "ISENSE_LO_LOCAL_V",
+        "7": "OC_LO_V",
+        "8": "3V3_ANALOG"
+      },
+      "notes": "Push-pull outputs go only to OR-gate inputs; never wire-OR."
+    },
+    {
+      "reference": "U203",
+      "mpn": "LMG1210RVRT",
+      "pins": {
+        "1": "NC",
+        "2": "5V_DRV",
+        "3": "PGND",
+        "4": "5V_DRV",
+        "5": "DT_DHL_W",
+        "6": "DT_DLH_W",
+        "7": "PGND",
+        "8": "GATE_LO_W",
+        "9": "PH_W",
+        "10": "GATE_HO_W",
+        "11": "NC",
+        "12": "HB_W",
+        "13": "PH_W",
+        "14": "PH_W",
+        "15": "NC",
+        "16": "PH_W",
+        "17": "BST_W",
+        "18": "DRV_EN_W",
+        "19": "PWM_W_FILT",
+        "20": "PGND",
+        "21": "PH_W"
+      },
+      "notes": "NC pins open; NC1 tied to HS; VSS/HS thermal pads must use separate copper islands; VIN tied to VDD in 5 V bypass mode."
+    },
+    {
+      "reference": "Q205",
+      "mpn": "EPC2302",
+      "pins": {
+        "1": "GATE_HO_W",
+        "2": "PH_W",
+        "3": "VBAT",
+        "4": "PH_W",
+        "5": "VBAT",
+        "6": "PH_W",
+        "7": "VBAT"
+      },
+      "notes": "Pads 2/4/6 are source; 3/5/7 drain. Exposed top is internally source potential but is not a PCB electrical terminal."
+    },
+    {
+      "reference": "Q206",
+      "mpn": "EPC2302",
+      "pins": {
+        "1": "GATE_LO_W",
+        "2": "SHUNT_W_P",
+        "3": "PH_W",
+        "4": "SHUNT_W_P",
+        "5": "PH_W",
+        "6": "SHUNT_W_P",
+        "7": "PH_W"
+      },
+      "notes": "Pads 2/4/6 are source; 3/5/7 drain. Exposed top is internally source potential but is not a PCB electrical terminal."
+    },
+    {
+      "reference": "U303",
+      "mpn": "INA241A2IDGKR",
+      "pins": {
+        "1": "INA_W_INN",
+        "2": "AGND",
+        "3": "IREF_1V65",
+        "4": "AGND",
+        "5": "ISENSE_W_RAW",
+        "6": "3V3_ANALOG",
+        "7": "IREF_1V65",
+        "8": "INA_W_INP"
+      },
+      "notes": "Pin 4 NC is tied to AGND per TI recommendation; REF1/REF2 share the buffered midpoint."
+    },
+    {
+      "reference": "U403",
+      "mpn": "TLV3202AIDGKR",
+      "pins": {
+        "1": "OC_HI_W",
+        "2": "OC_HI_REF_LOCAL_W",
+        "3": "ISENSE_HI_LOCAL_W",
+        "4": "AGND",
+        "5": "OC_LO_REF_LOCAL_W",
+        "6": "ISENSE_LO_LOCAL_W",
+        "7": "OC_LO_W",
+        "8": "3V3_ANALOG"
+      },
+      "notes": "Push-pull outputs go only to OR-gate inputs; never wire-OR."
+    },
+    {
+      "reference": "D101",
+      "mpn": "SM8S30A",
+      "pins": {
+        "1": "PGND",
+        "2": "VBAT"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "D201",
+      "mpn": "BAT46WJ,115",
+      "pins": {
+        "1": "HB_U",
+        "2": "BST_U"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "D202",
+      "mpn": "BAT46WJ,115",
+      "pins": {
+        "1": "HB_V",
+        "2": "BST_V"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "D203",
+      "mpn": "BAT46WJ,115",
+      "pins": {
+        "1": "HB_W",
+        "2": "BST_W"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "U404",
+      "mpn": "SN74LVC32APWR",
+      "pins": {
+        "1": "OC_HI_U",
+        "2": "OC_LO_U",
+        "3": "OC_U",
+        "4": "OC_HI_V",
+        "5": "OC_LO_V",
+        "6": "OC_V",
+        "7": "DGND",
+        "8": "OC_W",
+        "9": "OC_HI_W",
+        "10": "OC_LO_W",
+        "11": "OC_UV",
+        "12": "OC_U",
+        "13": "OC_V",
+        "14": "3V3_LOGIC"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "U405",
+      "mpn": "SN74LVC32APWR",
+      "pins": {
+        "1": "OC_UV",
+        "2": "OC_W",
+        "3": "OC_ALL",
+        "4": "OC_ALL",
+        "5": "FAULT_INJECT_FILT",
+        "6": "OC_FAULT_PRE",
+        "7": "DGND",
+        "8": "NC",
+        "9": "DGND",
+        "10": "DGND",
+        "11": "NC",
+        "12": "DGND",
+        "13": "DGND",
+        "14": "3V3_LOGIC"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "U501",
+      "mpn": "LMR51610YFDBVR",
+      "pins": {
+        "1": "BUCK_CB",
+        "2": "PGND",
+        "3": "BUCK_FB",
+        "4": "BUCK_EN",
+        "5": "VBAT",
+        "6": "BUCK_SW"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "U502",
+      "mpn": "TPS7A2033PDBVR",
+      "pins": {
+        "1": "5V_DRV",
+        "2": "DGND",
+        "3": "5V_DRV",
+        "4": "NC",
+        "5": "3V3_LOGIC"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "U503",
+      "mpn": "OPA320AIDBVR",
+      "pins": {
+        "1": "IREF_PRE",
+        "2": "AGND",
+        "3": "IREF_DIV",
+        "4": "IREF_PRE",
+        "5": "3V3_ANALOG"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "U602",
+      "mpn": "SN74LVC1G17DBVR",
+      "pins": {
+        "1": "NC",
+        "2": "DSHOT_PROTECTED",
+        "3": "DGND",
+        "4": "DSHOT_CAPTURE",
+        "5": "3V3_LOGIC"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "D601",
+      "mpn": "PESD3V3U1UL",
+      "pins": {
+        "1": "DSHOT_PROTECTED",
+        "2": "DGND"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "D602",
+      "mpn": "LTST-C190KRKT",
+      "pins": {
+        "1": "STATUS_LED",
+        "2": "STATUS_LED_ANODE"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "D701",
+      "mpn": "BAT54S,215",
+      "pins": {
+        "1": "AGND",
+        "2": "3V3_ANALOG",
+        "3": "VBUS_SENSE"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "D720",
+      "mpn": "BAT54S,215",
+      "pins": {
+        "1": "AGND",
+        "2": "3V3_ANALOG",
+        "3": "PHASE_VOLT_U_DNP"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "D721",
+      "mpn": "BAT54S,215",
+      "pins": {
+        "1": "AGND",
+        "2": "3V3_ANALOG",
+        "3": "PHASE_VOLT_V_DNP"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "D722",
+      "mpn": "BAT54S,215",
+      "pins": {
+        "1": "AGND",
+        "2": "3V3_ANALOG",
+        "3": "PHASE_VOLT_W_DNP"
+      },
+      "notes": ""
+    },
+    {
+      "reference": "U601",
+      "mpn": "STM32G474VET6",
+      "pins": {
+        "1": "DRV_EN_U",
+        "2": "DRV_EN_V",
+        "3": "DRV_EN_W",
+        "4": "FAULT_INJECT",
+        "5": "STATUS_LED",
+        "6": "3V3_LOGIC",
+        "7": "NC_SPARE_007",
+        "8": "NC_SPARE_008",
+        "9": "NC_SPARE_009",
+        "10": "NC_SPARE_010",
+        "11": "NC_SPARE_011",
+        "12": "HSE_IN",
+        "13": "HSE_OUT",
+        "14": "NRST",
+        "15": "TEMP_U",
+        "16": "TEMP_V",
+        "17": "TEMP_W",
+        "18": "5V_MON",
+        "19": "NC_SPARE_019",
+        "20": "ISENSE_U",
+        "21": "ISENSE_V",
+        "22": "ISENSE_W",
+        "23": "DGND",
+        "24": "3V3_LOGIC",
+        "25": "VBUS_SENSE",
+        "26": "NC_SPARE_026",
+        "27": "NC_SPARE_027",
+        "28": "NC_SPARE_028",
+        "29": "NC_SPARE_029",
+        "30": "3V3_MON",
+        "31": "IREF_MON",
+        "32": "PHASE_VOLT_U_DNP",
+        "33": "PHASE_VOLT_V_DNP",
+        "34": "PHASE_VOLT_W_DNP",
+        "35": "AGND",
+        "36": "3V3_ANALOG",
+        "37": "3V3_ANALOG",
+        "38": "NC_SPARE_038",
+        "39": "NC_SPARE_039",
+        "40": "NC_SPARE_040",
+        "41": "NC_SPARE_041",
+        "42": "NC_SPARE_042",
+        "43": "NC_SPARE_043",
+        "44": "NC_SPARE_044",
+        "45": "NC_SPARE_045",
+        "46": "NC_SPARE_046",
+        "47": "NC_SPARE_047",
+        "48": "DGND",
+        "49": "3V3_LOGIC",
+        "50": "NC_SPARE_050",
+        "51": "PWM_U",
+        "52": "NC_SPARE_052",
+        "53": "PWM_V",
+        "54": "NC_SPARE_054",
+        "55": "NC_SPARE_055",
+        "56": "NC_SPARE_056",
+        "57": "NC_SPARE_057",
+        "58": "NC_SPARE_058",
+        "59": "DSHOT_CAPTURE",
+        "60": "NC_SPARE_060",
+        "61": "NC_SPARE_061",
+        "62": "NC_SPARE_062",
+        "63": "DGND",
+        "64": "3V3_LOGIC",
+        "65": "NC_SPARE_065",
+        "66": "OC_FAULT",
+        "67": "PWM_W",
+        "68": "NC_SPARE_068",
+        "69": "NC_SPARE_069",
+        "70": "NC_SPARE_070",
+        "71": "NC_SPARE_071",
+        "72": "NC_SPARE_072",
+        "73": "NC_SPARE_073",
+        "74": "DGND",
+        "75": "3V3_LOGIC",
+        "76": "SWDIO",
+        "77": "SWCLK",
+        "78": "NC_SPARE_078",
+        "79": "NC_SPARE_079",
+        "80": "NC_SPARE_080",
+        "81": "NC_SPARE_081",
+        "82": "NC_SPARE_082",
+        "83": "NC_SPARE_083",
+        "84": "NC_SPARE_084",
+        "85": "NC_SPARE_085",
+        "86": "NC_SPARE_086",
+        "87": "UART_TX",
+        "88": "UART_RX",
+        "89": "NC_SPARE_089",
+        "90": "SWO",
+        "91": "NC_SPARE_091",
+        "92": "NC_SPARE_092",
+        "93": "NC_SPARE_093",
+        "94": "NC_SPARE_094",
+        "95": "BOOT0",
+        "96": "NC_SPARE_096",
+        "97": "NC_SPARE_097",
+        "98": "NC_SPARE_098",
+        "99": "DGND",
+        "100": "3V3_LOGIC"
+      },
+      "notes": "Every unused GPIO has a unique NC_SPARE documentation net and is configured analog/no-pull in firmware."
+    }
+  ]
+}
