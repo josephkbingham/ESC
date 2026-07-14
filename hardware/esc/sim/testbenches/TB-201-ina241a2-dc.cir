@@ -1,0 +1,21 @@
+* TB-201 - INA241A2 vendor-model DC gain, range, and clipping sanity
+* Requirements: ESC-REQ-030, ESC-REQ-031, ESC-REQ-032
+.lib ../models/vendor/INA241A2.lib
+.param CURRENT=60 RSH=0.0005
+Vcc vs 0 3.3
+Vref ref 0 1.65
+Vcm cm 0 12.6
+Vdiff inp cm {CURRENT*RSH}
+Vinn inn cm 0
+Rinp inp inpa 10
+Rinn inn inna 10
+Cdiff inpa inna 1n
+XU1 inpa inna vs out 0 ref ref INA241A2
+Rout out isense 33
+Cout isense 0 1n
+.save V(isense) V(out) V(inpa) V(inna)
+.op
+.meas op VOUT FIND V(isense)
+.meas op VERROR FIND V(isense)-(1.65+CURRENT*RSH*20)
+.step param CURRENT list -100 -60 0 60 100
+.end

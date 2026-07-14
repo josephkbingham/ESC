@@ -1,0 +1,35 @@
+* TB-102 - downstream LDO/analog/reference startup and load step
+* Behavioral TPS7A20 macro is bounded by datasheet accuracy/dropout for topology verification.
+* Requirements: ESC-REQ-021, ESC-REQ-022, ESC-REQ-023, ESC-REQ-025
+.param V5=4.98 RBEAD=0.04
+V5src five 0 PWL(0 0 100u 0 400u {V5} 5m {V5})
+* LDO: 3.3 V nominal, 200 us dominant startup; 0.25% static low corner.
+Bldo ldo_raw 0 V=min(V(five)-0.18,3.29175)*(1-exp(-max(time-100u,0)/200u))
+Rldo ldo_raw 3v3_logic 0.15
+Cldo 3v3_logic 0 10u
+Ilogic 3v3_logic 0 PWL(0 0.01 2m 0.01 2.001m 0.20 3m 0.20 3.001m 0.01)
+Rbead 3v3_logic 3v3_analog {RBEAD}
+Can1 3v3_analog 0 10u
+Can2 3v3_analog 0 1u
+Can3 3v3_analog 0 0.1u
+Ianalog 3v3_analog 0 0.04
+Rmid1 3v3_analog mid 10k
+Rmid2 mid 0 10k
+* OPA320 closed-loop dominant-pole approximation plus finite output resistance.
+Bopa opa_raw 0 V=limit(V(mid),0,V(3v3_analog))
+Ropa opa_raw iref_pre 2
+Copa iref_pre 0 50n
+Riso iref_pre iref 10
+Cref1 iref 0 1u
+Cref2 iref 0 0.1u
+Iref iref 0 PWL(0 0.1m 2.5m 0.1m 2.501m 1m 3m 1m 3.001m 0.1m)
+.save V(five) V(3v3_logic) V(3v3_analog) V(iref)
+.tran 0 5m 0 100n
+.meas tran V33_MAX MAX V(3v3_logic) FROM 0 TO 5m
+.meas tran V33_MIN_LOAD MIN V(3v3_logic) FROM 2m TO 3m
+.meas tran V33_FINAL AVG V(3v3_logic) FROM 4.5m TO 5m
+.meas tran VAN_DIFF MAX V(3v3_logic)-V(3v3_analog) FROM 2m TO 3m
+.meas tran VREF_MIN MIN V(iref) FROM 2.5m TO 3m
+.meas tran VREF_MAX MAX V(iref) FROM 2.5m TO 3m
+.meas tran VREF_FINAL AVG V(iref) FROM 4.5m TO 5m
+.end

@@ -1,0 +1,22 @@
+* TB-202 - INA241A2 vendor-model PWM common-mode transient recovery
+* Requirements: ESC-REQ-033, ESC-REQ-035
+.lib ../models/vendor/INA241A2.lib
+Vcc vs 0 3.3
+Vref ref 0 1.65
+Vcm cm 0 PULSE(0 25.2 2u 5n 5n 10.4u 20.833u)
+Vdiff inp cm 30m
+Vinn inn cm 0
+Rinp inp inpa 10
+Rinn inn inna 10
+Cdiff inpa inna 1n
+XU1 inpa inna vs out 0 ref ref INA241A2
+Rout out isense 33
+Cout isense 0 1n
+.save V(cm) V(isense) V(out)
+.tran 0 30u 0 1n
+.meas tran VREC_MIN MIN V(isense) FROM 3.5u TO 12u
+.meas tran VREC_MAX MAX V(isense) FROM 3.5u TO 12u
+.meas tran VREC_FINAL AVG V(isense) FROM 9u TO 12u
+.meas tran VEDGE_MAX MAX V(isense) FROM 2u TO 3u
+.meas tran VEDGE_MIN MIN V(isense) FROM 2u TO 3u
+.end

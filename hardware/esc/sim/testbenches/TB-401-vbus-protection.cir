@@ -1,0 +1,21 @@
+* TB-401 - VBUS divider, clamp current, ADC voltage, and recovery
+* Requirements: ESC-REQ-040, ESC-REQ-041
+Vbus vbus 0 PWL(0 0 100u 40 1m 40 1.001m 60 2.001m 60 2.002m 25.2 4m 25.2)
+Rtop1 vbus n1 130k
+Rtop2 n1 n2 130k
+Rtop3 n2 div 130k
+Rbot div 0 33.2k
+Cdiv div 0 1n
+Radc div adc 10k
+Cadc adc 0 20p
+Dhi adc 3v3 DBAT54
+Dlo 0 adc DBAT54
+V3v3 3v3 0 3.3
+.model DBAT54 D(Is=2u N=1.05 Rs=2 Cjo=10p Bv=30 Ibv=10u)
+.save V(vbus) V(div) V(adc) I(Dhi) I(Dlo)
+.tran 0 4m 0 50n
+.meas tran ADC_40 AVG V(adc) FROM 0.8m TO 1m
+.meas tran ADC_MAX MAX V(adc) FROM 1m TO 2.1m
+.meas tran CLAMP_MAX MAX I(Dhi) FROM 1m TO 2.1m
+.meas tran ADC_RECOVER AVG V(adc) FROM 3.5m TO 4m
+.end

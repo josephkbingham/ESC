@@ -1,0 +1,19 @@
+* TB-501 - algebraic worst-case loss envelope encoded in QSPICE
+* Requirements: ESC-REQ-006, ESC-REQ-061
+.param I=60 RDS25=0.0018 RDSHOT=0.0027 RSH=0.0005 FSW=48000 VBUS=25.2 QOSS=25n DT=8n V3Q=2.5
+* One-volt behavioral nodes numerically represent watts.
+Bfetcold pfetcold 0 V=3*I*I*RDS25
+Bfethot pfethot 0 V=3*I*I*RDSHOT
+Bshunt pshunt 0 V=3*I*I*RSH
+Bsw psw 0 V=6*0.5*VBUS*QOSS*FSW
+Bdead pdead 0 V=6*V3Q*I*DT*FSW
+Btotal ptotal 0 V=V(pfethot)+V(pshunt)+V(psw)+V(pdead)+5
+.save V(pfetcold) V(pfethot) V(pshunt) V(psw) V(pdead) V(ptotal)
+.op
+.meas op PFET_COLD FIND V(pfetcold)
+.meas op PFET_HOT FIND V(pfethot)
+.meas op PSHUNT FIND V(pshunt)
+.meas op PSW FIND V(psw)
+.meas op PDEAD FIND V(pdead)
+.meas op PTOTAL FIND V(ptotal)
+.end

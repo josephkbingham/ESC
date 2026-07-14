@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "circuit_revision": "ESC-REV-A-2026-07-12",
+  "models": [
+    {
+      "component": "LMG1210",
+      "vendor": "Texas Instruments",
+      "source_url": "https://www.ti.com/lit/zip/snom677",
+      "archive_filename": "SNOM677.zip",
+      "archive_sha256": "c88c3b5a81a5c803c924871e9a050150a75fce7d2f602d96f839a00b4ea788a6",
+      "model_filename": "LMG1210_TRANS.lib",
+      "model_sha256": "f4442e8fb5745e5470c397a6dd2185424f466f186fa2341f824052b3fbc27087",
+      "revision": "TI SNOM677 download retrieved 2026-07-12",
+      "redistribution": "Not committed; fetched from TI by the reproducibility script"
+    },
+    {
+      "component": "INA241A2",
+      "vendor": "Texas Instruments",
+      "source_url": "https://www.ti.com/lit/zip/sbomc92",
+      "archive_filename": "SBOMC92.zip",
+      "archive_sha256": "ef4478b97bbfba145daf888c0232ab0ed7e045c4270dc5da397c1138e0610af6",
+      "model_filename": "INA241A2.lib",
+      "model_sha256": "247208a3a5e2c653897bd75b2305ee1ea2e9a4a4eb163be53e1a78dc1c69e314",
+      "revision": "TI SBOMC92 download retrieved 2026-07-12",
+      "redistribution": "Not committed; fetched from TI by the reproducibility script"
+    },
+    {
+      "component": "LMR51610",
+      "vendor": "Texas Instruments",
+      "source_url": "https://www.ti.com/lit/zip/slum874",
+      "archive_filename": "SLUM874.zip",
+      "archive_sha256": "8672f4375e967fff4f348b4fa71f16edce2e340c1806c3471a79f5588ab19b7f",
+      "model_filename": "LMR51610_trans.lib",
+      "model_sha256": "44ef153c5652b82faf5ecc529399025c33253ffee36c5a51f869b6cc6cc96db5",
+      "revision": "TI SLUM874 package dated 2023-09; retrieved 2026-07-12",
+      "redistribution": "Not committed; fetched from TI by the reproducibility script",
+      "notes": "Vendor subcircuit name is LMR51450_TRANS although the archive and reference decks are for LMR51610."
+    },
+    {
+      "component": "TLV3201 model used for each TLV3202 channel",
+      "vendor": "Texas Instruments",
+      "source_url": "https://www.ti.com/lit/zip/sbombt6",
+      "archive_filename": "SBOMBT6.zip",
+      "archive_sha256": "52c9d32a031f5b2cd83da58f396b92ef28cc4594aa81706798f7117a4d2dbb92",
+      "model_filename": "tlv3201.lib",
+      "model_sha256": "5d65bdba03bae84be5207cb9151597e1815f96174cebcb5915d982596186f3b9",
+      "revision": "TI SBOMBT6 package dated 2021-07-12; retrieved 2026-07-12",
+      "redistribution": "Not committed; fetched from TI by the reproducibility script",
+      "notes": "TLV3202 is two TLV3201 comparator channels in one package; supply/package coupling is audited separately."
+    },
+    {
+      "component": "EPC2302 official EPC GaN aggregate library",
+      "vendor": "EPC",
+      "source_url": "User-supplied official EPCGaNLibrary archive retained under raw/",
+      "model_filename": "EPCGaNLibrary.lib",
+      "workspace_relative_path": "raw/EPCGaNLibrary/EPCGaNLibrary.lib",
+      "model_sha256": "36f8cafc0b80db8c7bfbffd21a15890306891319c37938aa276aa738fa521ef8",
+      "revision": "Aggregate library v1.105 history through 2026-06-10; EPC2302 entry introduced in v1.80 on 2022-01-31",
+      "status": "RAW",
+      "redistribution": "Not copied into the engineering package; referenced read-only from raw/ and identified by hash.",
+      "notes": "Official EPC2302 model is usable in QSPICE, but equivalence to the product-page V2 PSpice model still requires vendor/reference-curve confirmation."
+    },
+    {
+      "component": "EPC2302",
+      "vendor": "EPC",
+      "source_url": "https://epc-co.com/epc/documents/spice-files/PSPICE/EPC2302_V2_PSPICE.net",
+      "library_url": "https://epc-co.com/epc/documents/KiCad/EPC-KiCad-Library.zip",
+      "model_filename": "EPC2302_V2_PSPICE.net",
+      "revision": "V2 link on EPC2302 product page; current datasheet revised 2026-04-29",
+      "status": "BLOCKED",
+      "blocker": "EPC's download endpoint returned HTTP 403 to automated retrieval on 2026-07-12; hash unavailable.",
+      "redistribution": "Do not commit until the package license is reviewed. Place a manually downloaded file in sim/models/vendor/.",
+      "alternate_official_model": "raw/EPCGaNLibrary/EPCGaNLibrary.lib SHA-256 36f8cafc0b80db8c7bfbffd21a15890306891319c37938aa276aa738fa521ef8",
+      "local_kicad_cross_reference": "raw/EPC-KiCad-Library/EPC_2024Q4a_CrossReference.xlsx SHA-256 4757a8307b35d12cbc29f06d8c4dd0ea9ac07164a8047b588dac32d80e63b303 maps EPC2302 to D0606F",
+      "local_kicad_footprint": "raw/EPC-KiCad-Library/KiFootprints/D0606F_100V.kicad_mod SHA-256 1ab6b03c443000fc31272f2f7a3c81545bc1ed26baa1126a8de15c316f9b2e3c"
+    },
+    {
+      "component": "EPC2302 non-authoritative diagnostic fallback",
+      "vendor": "Project-local behavioral model",
+      "source_url": "hardware/esc/sim/models/fallback/EPC2302_FALLBACK.lib",
+      "model_filename": "EPC2302_FALLBACK.lib",
+      "relative_path": "fallback/EPC2302_FALLBACK.lib",
+      "model_sha256": "8c921442e7b94b54fe3317818af038f14d5641f6ab077dc628f8508c29661b86",
+      "revision": "ESC-REV-A-2026-07-12 diagnostic-only approximation",
+      "status": "LOCAL",
+      "redistribution": "Project-authored; committed for diagnostic reproduction only.",
+      "notes": "Never acceptable for EPC2302 switching signoff or release-gate evidence."
+    }
+  ]
+}

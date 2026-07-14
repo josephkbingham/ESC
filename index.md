@@ -2,7 +2,7 @@
 title: Index
 type: index
 created: 2026-06-28
-updated: 2026-06-29
+updated: 2026-07-12
 ---
 
 # Index
@@ -15,6 +15,7 @@ _Catalog of every page in the wiki. Updated on each ingest or maintenance pass._
 - [[Drone Build Roadmap]] - staged assembly and bring-up path for a 7 inch FPV quad.
 - [[BOM Curation Workflow]] - how to maintain the curated Excel BOM and wiki specs.
 - [[QuadBee Component Specs]] - selected, decision-relevant specs from the curated BOM.
+- [[ESC Rev A Verification Status]] - QSPICE evidence, blockers, release gates, and SKiDL/KiCad handoff status for the custom ESC.
 
 ## Entities
 
@@ -33,7 +34,7 @@ _Catalog of every page in the wiki. Updated on each ingest or maintenance pass._
 ## Concepts
 
 - [[ExpressLRS and Long Range Comms]] - long-range RC, telemetry, video, and legal constraints.
-- [[STM32 Custom ESC]] - active 6S GaN single-motor validation ESC spec, prototype defaults, and parameter list.
+- [[STM32 Custom ESC]] - fully defined 6S GaN single-motor validation ESC baseline with gated QSPICE and SKiDL/KiCad engineering package.
 - [[STM32G474 4 Motor ESC Pinout]] - older LQFP100 resource study for a later central 4-motor FOC ESC controller.
 - [[Flight Controller and Firmware]] - Betaflight/ArduPilot/PX4 considerations for this BOM.
 - [[ESCs and DShot]] - ESC role, DShot, bidirectional DShot, and telemetry.

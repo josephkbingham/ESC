@@ -1,0 +1,10 @@
+* TB-000 - QSPICE batch and QPOST smoke test
+V1 in 0 PULSE(0 5 0 1n 1n 5u 10u)
+R1 in out 1k
+C1 out 0 1n
+.save V(in) V(out)
+.tran 0 30u 0 5n
+.meas tran VOUT_MAX MAX V(out) FROM 0 TO 30u
+.meas tran VOUT_MIN MIN V(out) FROM 0 TO 30u
+.meas tran T_RISE TRIG V(out)=0.5 RISE=1 TARG V(out)=4.5 RISE=1
+.end

@@ -1,0 +1,11 @@
+* NON-AUTHORITATIVE EPC2302 behavioral stand-in.
+* This model is only for harness/convergence development. It cannot pass GaN tests.
+.subckt EPC2302_FALLBACK D G S
+S1 D S G S SWGAN
+.model SWGAN SW(Ron=1.8m Roff=100Meg Vt=2.2 Vh=0.1)
+Cgs G S 3.8n
+Cgd G D 120p
+Cds D S 1.1n
+D3Q S D DGAN3Q
+.model DGAN3Q D(Is=1e-18 N=3.2 Rs=5m Cjo=50p Bv=100 Ibv=100u)
+.ends EPC2302_FALLBACK
